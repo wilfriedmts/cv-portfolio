@@ -149,7 +149,7 @@
         }
     </style>
 </head>
-<body class="bg-gray-400 p-8">
+<body class="bg-gray-400 pt-3 md:p-8">
 
     <!-- Icônes SVG réutilisables : <svg><use href="#i-..."/></svg> -->
     <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -178,7 +178,7 @@
     </svg>
 
     <!-- Barre d'actions (masquée à l'impression) -->
-    <div class="max-w-5xl mx-auto mb-3 flex justify-end print:hidden">
+    <div class="max-w-5xl pr-2 mx-auto mb-3 flex justify-end print:hidden">
         <div class="inline-flex items-center gap-1 bg-white rounded-full shadow-md border border-air-border p-1">
 
             <!-- Bouton Retour -->
@@ -254,7 +254,7 @@
         </div>
 
         <!-- Statistiques de vol -->
-        <div class="stats-bar grid grid-cols-1 md:grid-cols-3 gap-8 px-8 py-2 bg-gradient-to-r from-air-light to-heli-light">
+        <div class="stats-bar grid grid-cols-1 md:grid-cols-3 gap-2 md:gap-8 px-8 py-2 bg-gradient-to-r from-air-light to-heli-light">
             <div class="stat-card flex gap-2 items-center justify-center text-center hover-lift bg-white rounded-lg p-2 shadow-md">
                 <div id="statTotal" class="stat-number text-3xl font-bold text-air mb-1">—</div>
                 <div class="stat-label text-gray-600 font-semibold">Total Flight Hours</div>
@@ -270,7 +270,7 @@
         </div>
 
         <!-- Contenu principal -->
-        <div class="cv-content grid grid-cols-[minmax(0,3fr)_minmax(0,2fr)] gap-2 md:px-8 my-3">
+        <div class="cv-content md:grid grid-cols-[minmax(0,3fr)_minmax(0,2fr)] gap-2 px-3 md:px-8 my-3 print:grid">
 
             <!-- Colonne gauche -->
             <div class="cv-col cv-col-main mt-3">
@@ -433,8 +433,7 @@
                                 <svg class="w-5 h-5" fill="currentColor"><use href="#i-plane"/></svg>
                                 CPL(A)
                             </h4>
-                            <p class="text-sm text-gray-600">SEP · MCC-JOC · UPRT Advanced</p>
-                            <p class="text-sm text-gray-600">Renewal in progress : MEP · IR</p>
+                            <p class="text-sm text-gray-600">SEP · MEP · IR · MCC-JOC · UPRT Advanced</p>
                         </div>
                         <div class="cv-card bg-gradient-to-br from-air-light to-white p-4 rounded-lg border border-air-border mb-2">
                             <h4 class="font-bold text-air mb-2 flex items-center gap-2">
@@ -497,7 +496,7 @@
                 </section>
 
                 <!-- Détail des heures de vol -->
-                <section class="cv-section">
+                <section class="cv-section mb-6">
                     <h3 class="cv-section-title text-2xl font-bold text-gray-800 mb-2 border-b-2 border-air pb-1">Flight Hours by Type</h3>
                     <div class="cv-table-wrap shadow-md rounded-lg overflow-hidden">
                         <table class="w-full text-sm bg-white">
@@ -570,8 +569,8 @@
             ],
             avions: [
                 { type: "SEP",        totales: 148, pic: 79, nuit: 5, nuitPic: 1, ifr:  0 },
-                { type: "MEP",        totales:  31, pic:  3, nuit: 0, ifr: 24, ifrPic: 3 },
-                { type: "Simulateur", totales:  65, pic: 65, nuit: 0, ifr: 65 }
+                { type: "MEP",        totales:  33, pic:  4, nuit: 0, ifr: 25, ifrPic: 4 },
+                { type: "Simulateur", totales:  67, pic: 67, nuit: 0, ifr: 67 }
             ]
         };
 
