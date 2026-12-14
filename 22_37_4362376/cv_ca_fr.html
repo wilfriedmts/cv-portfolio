@@ -1,0 +1,572 @@
+<!doctype html>
+<html lang="fr">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Wilfried Metais — CV</title>
+  <style>
+    :root {
+      --ink: #172b3a;
+      --muted: #526574;
+      --accent: #0b5877;
+      --line: #d8e1e7;
+      --pale: #eef5f8
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    body {
+      margin: 0;
+      background: #e9eef1;
+      color: var(--ink);
+      font: 14px/1.48 Arial, Helvetica, sans-serif
+    }
+
+    .toolbar {
+      max-width: 900px;
+      margin: 18px auto 10px;
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px
+    }
+
+    .toolbar button {
+      border: 0;
+      border-radius: 5px;
+      background: var(--accent);
+      color: #fff;
+      padding: 10px 15px;
+      font-weight: 700;
+      cursor: pointer
+    }
+
+    .toolbar a {
+      border: 0;
+      border-radius: 5px;
+      background: var(--accent);
+      color: #fff;
+      padding: 10px 15px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none
+    }
+
+    .sheet {
+      max-width: 900px;
+      margin: 0 auto 28px;
+      background: #fff;
+      padding: 34px 46px;
+      box-shadow: 0 8px 30px #152b3a18
+    }
+
+    header {
+      border-bottom: 3px solid var(--accent);
+      padding-bottom: 18px;
+      margin-bottom: 20px
+    }
+
+    h1 {
+      font-size: 30px;
+      letter-spacing: .4px;
+      margin: 0;
+      color: #12364a
+    }
+
+    .role {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .cnp {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 9px
+    }
+
+    .contact {
+      color: var(--muted);
+      font-size: 13px
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 18px 0
+    }
+
+    .stat {
+      background: var(--pale);
+      padding: 10px 12px;
+      border-left: 3px solid var(--accent)
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 21px;
+      color: var(--accent)
+    }
+
+    .stat span {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 700
+    }
+
+    section {
+      margin: 18px 0
+    }
+
+    h2 {
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--accent);
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 5px;
+      margin: 0 0 9px
+    }
+
+    p {
+      margin: 4px 0
+    }
+
+    .entry {
+      margin: 0 0 12px
+    }
+
+    .entry-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      align-items: baseline
+    }
+
+    .entry h3 {
+      font-size: 14px;
+      margin: 0;
+      font-weight: 700
+    }
+
+    .date {
+      white-space: nowrap;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700
+    }
+
+    .org {
+      color: var(--muted);
+      font-size: 13px;
+      margin: 1px 0 3px
+    }
+
+    ul {
+      margin: 4px 0 0;
+      padding-left: 18px
+    }
+
+    li {
+      margin: 2px 0
+    }
+
+    .cols {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px
+    }
+
+    .pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px
+    }
+
+    .pill {
+      background: var(--pale);
+      padding: 4px 8px;
+      border-radius: 3px;
+      font-size: 12px
+    }
+
+    table {
+      width: 80%;
+      margin: 0 auto;
+      border-collapse: collapse;
+      font-size: 12px;
+    }
+
+    th,
+    td {
+      padding: 6px 9px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+    }
+
+    th {
+      background: #344255;
+      color: #fff;
+      font-weight: 700;
+    }
+
+    td.num,
+    th.num {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    tr.category td {
+      background: #e7f2f6;
+      color: var(--accent);
+      font-weight: 700;
+      border-top: 2px solid var(--accent);
+      padding-top: 7px;
+      padding-bottom: 7px;
+    }
+
+    tr.aircraft td:first-child {
+      padding-left: 20px;
+    }
+
+    tr.subtotal td {
+      color: #53595c;
+      font-style: italic;
+      background: #f7fafb;
+      font-size: 13px;
+    }
+
+    tr.subtotal td:first-child {
+      padding-left: 32px;
+    }
+
+    tr.simulator td {
+      color: #64717c;
+      background: #f1f3f5;
+    }
+
+    tr.grand-total td {
+      background: #344255;
+      color: #fff;
+      font-weight: 700;
+      border-top: 3px solid var(--accent);
+      padding-top: 8px;
+      padding-bottom: 8px;
+    }
+
+    .note {
+      font-size: 12px;
+      color: var(--muted)
+    }
+
+    footer {
+      border-top: 1px solid var(--line);
+      margin-top: 20px;
+      padding-top: 8px;
+      color: var(--muted);
+      font-size: 12px
+    }
+
+    @media(max-width:650px) {
+      .sheet {
+        padding: 24px 20px;
+        margin: 0
+      }
+
+      .toolbar {
+        margin: 10px 12px
+      }
+
+      .cols {
+        grid-template-columns: 1fr
+      }
+
+      .entry-head {
+        display: block
+      }
+
+      .date {
+        display: block
+      }
+    }
+
+    @page {
+      size: Letter;
+      margin: 0.5in;
+    }
+
+    @media print {
+      body {
+        background: #fff;
+        font-size: 10pt;
+        line-height: 1.4;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .page-break {
+        break-before: page;
+        page-break-before: always;
+      }
+
+      .toolbar {
+        display: none;
+      }
+
+      .sheet {
+        width: 100%;
+        max-width: none;
+        margin: 0;
+        padding: 0;
+        box-shadow: none;
+      }
+
+      .stats {
+        gap: 7px;
+        margin: 14px 0;
+      }
+
+      .stat {
+        padding: 7px 9px;
+      }
+
+      section {
+        margin: 11px 0;
+      }
+
+      header {
+        margin-bottom: 12px;
+        padding-bottom: 12px;
+      }
+
+      footer {
+        margin-top: 10px;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      h2,
+      h3,
+      tr {
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="toolbar"><a href="../22_36_4362376/cv_ca_en.html" class="button">English version</a><button onclick="window.print()">Imprimer / Enregistrer en PDF</button></div>
+  <main class="sheet">
+    <header>
+      <h1>WILFRIED METAIS</h1>
+      <div class="role">Pilote professionnel d’hélicoptères et d’avions</div>
+      <div class="cnp">CNP 72600 · Pilotes, navigateurs et instructeurs de pilotage du transport aérien</div>
+      <div class="contact">Valence, France · courriel : metais.wilfried@hotmail.com · linkedIn : wilfried-ms</div>
+    </header>
+
+    <div class="stats">
+      <div class="stat"><strong>820 h</strong><span>HEURES DE VOL TOTALES</span></div>
+      <div class="stat"><strong>639 h</strong><span>HÉLICOPTÈRE · 497 h PIC</span></div>
+      <div class="stat"><strong>181 h</strong><span>AVION · 83 h PIC</span></div>
+    </div>
+
+    <section>
+      <h2>Profil professionnel</h2>
+      <p>Pilote professionnel d’avions et d’hélicoptères disposant de 820 heures de vol, dont 639 heures sur
+        hélicoptère. Expérience des opérations commerciales et spécialisées : transport de passagers, vols touristiques,
+        opérations en environnement montagneux, surveillance aérienne d’infrastructures électriques et prises de vues
+        aériennes.
+        Double expérience voilure tournante et voilure fixe, complétée par des compétences en relation client,
+        accompagnement d’élèves pilotes et organisation d’activités aéronautiques. Projet de mobilité et d’installation
+        professionnelle au Canada.</p>
+    </section>
+
+    <section>
+      <h2>Compétences clés</h2>
+      <div class="pills">
+        <span class="pill">Transport de passagers</span><span class="pill">Opérations hélicoptère</span><span
+          class="pill">Vol en montagne</span>
+        <span class="pill">Surveillance aérienne de réseaux</span><span class="pill">Prises de vues aériennes</span>
+        <span class="pill">Navigation et préparation IFR</span><span class="pill">Analyse météorologique</span>
+        <span class="pill">CRM / TEM</span><span class="pill">Relation clientèle</span><span class="pill">Accompagnement
+          d’élèves pilotes</span>
+      </div>
+    </section>
+
+    <section>
+      <h2>Langues</h2>
+      <ul>
+        <li><strong>Français :</strong> langue maternelle.</li>
+        <li><strong>Anglais :</strong> niveau OACI 5 (validité indiquée jusqu’en 2028) ; TOEIC 920.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Expérience professionnelle</h2>
+      <div class="entry">
+        <div class="entry-head">
+          <h3>Conseiller formation et commercial</h3><span class="date">2023 – 2024</span>
+        </div>
+        <div class="org">L’Escadrille Flight Academy · Valence, France</div>
+        <ul>
+          <li>Accompagner et suivre les élèves pilotes tout au long de leur parcours de formation.</li>
+          <li>Gérer et suivre le portefeuille clients, conseiller et coordiner les demandes.</li>
+          <li>Participer à l’organisation d’événements et aux activités commerciales de l’école.</li>
+        </ul>
+      </div>
+      <div class="entry">
+        <div class="entry-head">
+          <h3>Pilote professionnel d’hélicoptère</h3><span class="date">2013 – 2018</span>
+        </div>
+        <div class="org">Jet Systems Hélicoptères Services · Valence, France</div>
+        <ul>
+          <li>Réaliser des vols commerciaux de transport de passagers et des vols touristiques.</li>
+          <li>Participer à des opérations de surveillance aérienne de réseaux électriques et gaziers, notamment pour
+            Enedis.</li>
+          <li>Réaliser des prises de vues aériennes et des opérations en environnement montagneux.</li>
+        </ul>
+      </div>
+      <div class="entry">
+        <div class="entry-head">
+          <h3>Pilote professionnel d’hélicoptère</h3><span class="date">2011</span>
+        </div>
+        <div class="org">Québec Hélicoptères · Montréal, Québec, Canada</div>
+        <ul>
+          <li>Opérer en transport de passagers, vols panoramiques et prises de vues aériennes.</li>
+        </ul>
+      </div>
+    </section>
+
+    <div class="page-break"></div>
+
+    <section>
+      <h2>Licences et qualifications aéronautiques</h2>
+      <ul>
+        <li><strong>CPL(H) — Transports Canada</strong> (licence canadienne) qualifications R22 et R44 à remettre en
+          validité avant exercice.</li>
+        <li><strong>CPL(H) — EASA</strong> ; qualifications AS350 (versions BA à B3e), Bell 206, H500, R22 et R44 à
+          remettre en
+          validité avant exercice.</li>
+        <li><strong>CPL(A) — EASA</strong> ; qualifications SEP, MEP, IR, UPRT et MCC-JOC valides et à jour.</li>
+        <li><strong>Certificat médical de classe 1 — EASA</strong> : validité indiquée jusqu’au 31 octobre 2027.
+        </li>
+        <li>ATPL théorique H/IR et A/IR.</li>
+      </ul>
+      <p class="note">Les privilèges, qualifications et conditions d’exercice des licences
+        sont certifiées valides ou non en date du 6 décembre 2026.</p>
+    </section>
+
+    <section>
+      <h2>Détail des heures de vol</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Type</th>
+            <th class="num">Total</th>
+            <th class="num">PIC</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="category">
+            <td>Hélicoptères</td>
+            <td class="num">639</td>
+            <td class="num">497</td>
+          </tr>
+          <tr class="aircraft">
+            <td>R22 / R44</td>
+            <td class="num">200</td>
+            <td class="num">109</td>
+          </tr>
+          <tr class="aircraft">
+            <td>H500</td>
+            <td class="num">34</td>
+            <td class="num">21</td>
+          </tr>
+          <tr class="aircraft">
+            <td>Bell 206</td>
+            <td class="num">265</td>
+            <td class="num">256</td>
+          </tr>
+          <tr class="aircraft">
+            <td>AS350</td>
+            <td class="num">140</td>
+            <td class="num">111</td>
+          </tr>
+          <tr class="subtotal">
+            <td>↳ Nuit</td>
+            <td class="num">13</td>
+            <td class="num">3</td>
+          </tr>
+
+          <tr class="category">
+            <td>Avions</td>
+            <td class="num">181</td>
+            <td class="num">83</td>
+          </tr>
+          <tr class="aircraft">
+            <td>SEP</td>
+            <td class="num">148</td>
+            <td class="num">79</td>
+          </tr>
+          <tr class="aircraft">
+            <td>MEP</td>
+            <td class="num">33</td>
+            <td class="num">4</td>
+          </tr>
+          <tr class="subtotal">
+            <td>↳ Nuit</td>
+            <td class="num">5</td>
+            <td class="num">1</td>
+          </tr>
+          <tr class="subtotal">
+            <td>↳ IFR</td>
+            <td class="num">25</td>
+            <td class="num">4</td>
+          </tr>
+          <tr class="subtotal simulator">
+            <td>↳ Simulateur (hors total)</td>
+            <td class="num">67</td>
+            <td class="num">—</td>
+          </tr>
+
+          <tr class="grand-total">
+            <td>Total heures de vol</td>
+            <td class="num">820</td>
+            <td class="num">580</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p class="note">
+        PIC : Pilot-in-Command / commandant de bord. <br>
+        Les heures de nuit et IFR sont incluses dans les totaux de vol. <br>
+        Les heures de simulateur sont présentées séparément et exclues du total. <br>
+      </p>
+    </section>
+    <section>
+      <h2>Formation</h2>
+      <ul>
+        <li><strong>2026</strong> · Formation théorique télépilote UAS, catégories A1/A3 — DGAC.</li>
+        <li><strong>2025 – 2026</strong> · Concepteur développeur d’applications web — O’Clock.</li>
+        <li><strong>2020</strong> · MCC-JOC Boeing 737NG — FlexSim / Simaéro.</li>
+        <li><strong>2019 – 2020</strong> · CPL(A) modulaire, IR/ME et UPRT Advanced — Aéropyrénées.</li>
+        <li><strong>2018 – 2019</strong> · ATPL(A)/IR théorique EASA — Mikuczanis.</li>
+        <li><strong>2013</strong> · CPL(H) EASA — Azur Hélicoptères.</li>
+        <li><strong>2012 – 2013</strong> · ATPL(H)/IR théorique — Institut Mermoz.</li>
+        <li><strong>2010 – 2011</strong> · Formation CPL(H) intégrée — Passport Hélico, Montréal, Canada.</li>
+      </ul>
+    </section>
+
+    <footer>Références disponibles sur demande · Mobilité internationale et projet d’établissement au Canada</footer>
+  </main>
+</body>
+
+</html>
