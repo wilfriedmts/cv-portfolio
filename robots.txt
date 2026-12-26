@@ -1,6 +1,14 @@
+User-agent: Googlebot
+Allow: /
+
 User-agent: *
 Disallow: /
-Disallow: /36_2376_284667/
-Disallow: /36_2376_435426/
-Disallow: /37_2376_284667/
-Disallow: /37_2376_435426/
+
+User-agent: GPTBot
+Disallow: /
+
+User-agent: OAI-SearchBot
+Disallow: /
+
+User-agent: Google-Extended
+Disallow: /
